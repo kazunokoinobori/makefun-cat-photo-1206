@@ -1,10 +1,19 @@
 // make.fun entry: Cutest Cat Photo Contest (u-mfnakmal-cutest-cat-photo-contest-a8f65d39).
-// The program ships one picture of a cat (cat.jpg, an original AI-generated
-// photo of a cream-and-ginger kitten in golden-hour window light) and writes
-// it to $MAKEFUN_OUTPUT_DIR/entry.png. The sealed gate accepts a whole PNG
-// or JPEG of at most 1 MiB and 1024 by 1024 pixels; cat.jpg is a 1024x683
-// JPEG of 109,935 bytes, well inside both caps. The write is deterministic:
-// the same bytes go out on every run, with no network, clock or randomness.
+//
+// What the judge sees: one picture of a cat. The program ships an original
+// AI-generated photo (cat.jpg) — a tiny cream-and-ginger kitten, huge amber
+// eyes, head tilted, one paw reaching toward the lens in warm golden-hour
+// window light on a knitted blanket — and copies it byte for byte to
+// $MAKEFUN_OUTPUT_DIR/entry.png. No text or watermark is painted on the
+// picture: the judge's brief puts the cuteness of the cat first, then the
+// charm of the moment, and a plain, sharp, warm snapshot beats staging.
+//
+// Gate (sealed scorer): /output/entry.png must be a whole PNG or JPEG of at
+// most 1 MiB (1,048,576 bytes) and 1024 by 1024 pixels. cat.jpg is a
+// 1024x683 JPEG of 109,935 bytes, inside both caps, and the program refuses
+// to write anything larger. The run is deterministic — the same bytes go
+// out every time, with no network, no clock and no randomness — and the
+// output file is chmodded 0644 so the grader can read it as another user.
 import { readFileSync, writeFileSync, mkdirSync, chmodSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
